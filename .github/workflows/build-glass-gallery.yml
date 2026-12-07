@@ -3,19 +3,21 @@ name: Build Glass Gallery APK
 on:
   push:
     branches:
+      - main
       - feature/glass-ui-ai-enhancer-foundation
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
+      - name: Checkout feature source
         uses: actions/checkout@v4
+        with:
+          ref: feature/glass-ui-ai-enhancer-foundation
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
